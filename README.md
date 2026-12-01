@@ -1,13 +1,9 @@
 # Upthrum 2.0
 
-Self-developed image enhancement as a deployable API service. No learned
-weights, no model files. Two backends, both built from scratch:
+Image enhancement as a deployable API service. Two backends:
 
-- **phase** (default): simplified phase reconstruction — log-Gabor bands,
-  monogenic phase, phase transport, coherence gate. No topology /
-  persistent-homology stage, just a coherence gate.
-- **classical**: Lanczos + guided-filter detail, pure numpy/Pillow.
-  Fallback when the image is too large for whole-image FFT.
+- **phase** (default): phase reconstruction.
+- **classical**: Lanczos + guided-filter detail.
 
 ## Install and start
 
