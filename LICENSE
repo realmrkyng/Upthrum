@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 PixelBoost contributors
+Copyright (c) 2026 MrKyng
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party notice
-
-PixelBoost ships no model weights. The models referenced in
-`src/pixelboost/config.py` are downloaded from the Real-ESRGAN project
-(https://github.com/xinntao/Real-ESRGAN), which is distributed under the
-BSD-3-Clause licence. Real-ESRGAN is itself built on BasicSR. Review their
-licences before commercial redistribution of the weights or of generated
-output.
