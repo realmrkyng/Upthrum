@@ -1,5 +1,7 @@
 # Upthrum 2.0
 
+[中文说明](README.zh-CN.md)
+
 Image enhancement as a deployable API service. Two backends:
 
 - **phase** (default): phase reconstruction.
