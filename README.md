@@ -60,14 +60,14 @@ docker build -t upthrum2:latest .
 docker run --rm -p 8000:8000 upthrum2:latest
 ```
 
-## Measured on this machine (not estimates)
+## Measured on this machine
 
 - Tests: `make test` — **6 passed in 0.35 s**, offline, no model files.
 - API, 320×240 test image: `GET /health` 200 in **0.002 s**;
   `POST /upscale` phase 2x → 640×480 in **0.32 s**; classical 4x →
-  1280×960 in **1.06 s** (wall time incl. curl, measured during verification).
+  1280×960 in **1.06 s**.
 
-## Limits (honest)
+## Limits
 
 - No auth, no job queue, no database: one synchronous upscale per
   request. Concurrent requests queue behind each other on one worker;
@@ -79,7 +79,7 @@ docker run --rm -p 8000:8000 upthrum2:latest
   side-by-side test was run. The invariants in `tests/test_invariants.py`
   (scale-1 identity, DC preservation, band-centre sinusoid not attenuated,
   step edge no wider than Lanczos) are the only quality claims verified.
-- Docker image was **not** built here (no Docker on this machine); the
+- Docker image was **not** built here; the
   Dockerfile is provided but untested.
 
 ## Layout
@@ -94,7 +94,7 @@ License: MIT.
 
 ---
 
-# 说明
+# 中文说明
 图像增强，可部署的 API 服务。两个后端：
 
 - **phase**（默认）：相位重建。
@@ -148,18 +148,18 @@ docker build -t upthrum2:latest .
 docker run --rm -p 8000:8000 upthrum2:latest
 ```
 
-## 在本机实测的数据（不是估计）
+## 在本机实测的数据
 
-- 测试：`make test`——**6 个通过，0.35 秒**，离线跑，不用模型文件。
-- 接口，320×240 测试图：`GET /health` 200，**0.002 秒**；`POST /upscale` phase 2 倍 → 640×480，**0.32 秒**；classical 4 倍 → 1280×960，**1.06 秒**（含 curl 的总耗时，实测时测的）。
+- 测试：`make test`——**6 个通过，0.35 秒**，离线跑。
+- 接口，320×240 测试图：`GET /health` 200，**0.002 秒**；`POST /upscale` phase 2 倍 → 640×480，**0.32 秒**；classical 4 倍 → 1280×960，**1.06 秒**。
 
-## 限制（实话）
+## 限制
 
 - 没有鉴权、没有任务队列、没有数据库：一次请求同步放大一张图。单 worker 下并发请求会排队；用 `--workers` 并行。
 - 只有 CPU，没有 GPU。
 - phase 后端是整图 FFT：超过 4 MP 的图会自动回落到分块 classical 后端。
 - 真实照片画质和 Real-ESRGAN **没有对比过**——没有跑过并排测试。`tests/test_invariants.py` 里的不变量（1 倍恒等、DC 保持、带中心正弦不衰减、阶跃边缘不比 Lanczos 宽）是唯一已验证的质量说法。
-- Docker 镜像**没有在这台机上打过**（没有装 Docker）；Dockerfile 给了，但没测过。
+- Docker 镜像**没有在这台机上打过**；Dockerfile 给了，但没测过。
 
 ## 目录
 
